@@ -1,0 +1,51 @@
+[
+  {
+    "id": "runbook-001",
+    "title": "Database Connection Pool Runbook",
+    "content": "When connection pool exhaustion is detected: 1) Check current connections with SELECT count(*) FROM pg_stat_activity. 2) Kill idle connections older than 10 minutes. 3) Review application code for connection leaks. 4) Scale up connection pool size temporarily. 5) Deploy fix and monitor. Always check for missing try/finally blocks in transaction handlers.",
+    "category": "runbook",
+    "service": "database"
+  },
+  {
+    "id": "runbook-002",
+    "title": "Kubernetes OOM Kill Response",
+    "content": "For OOM-killed pods: 1) Check kubectl describe pod <name> for OOM events. 2) Review memory limits in deployment spec. 3) Check for memory leaks using heap profiler. 4) Increase limits as temporary fix. 5) Profile application for permanent fix. Common causes: Redis cache not evicting, goroutine leaks, unclosed file handles.",
+    "category": "runbook",
+    "service": "kubernetes"
+  },
+  {
+    "id": "postmortem-001",
+    "title": "Post-Mortem: Payment Service Outage Dec 2024",
+    "content": "Incident lasted 3 hours. Root cause: connection leak introduced in payment-service v2.3.1. Impact: $1.2M revenue loss, 45,000 failed transactions. Lessons: Add connection pool monitoring, implement integration tests for transaction rollback paths, mandatory code review for DB connection code.",
+    "category": "post-mortem",
+    "service": "payment-service"
+  },
+  {
+    "id": "runbook-003",
+    "title": "Redis Sentinel Failover Guide",
+    "content": "Redis Sentinel quorum must always be set to majority (n/2 + 1). For 3-node setup use quorum=2. During maintenance windows, reduce traffic before triggering failover. Monitor sentinel logs with redis-cli -h sentinel-host -p 26379 sentinel masters. Split-brain recovery requires comparing RDB snapshot timestamps.",
+    "category": "runbook",
+    "service": "redis"
+  },
+  {
+    "id": "runbook-004",
+    "title": "SSL Certificate Rotation Procedure",
+    "content": "Certificate rotation checklist: 1) Request new cert 30 days before expiry. 2) Validate cert chain with openssl verify. 3) Deploy to staging first. 4) Update Kubernetes secret: kubectl create secret tls. 5) Trigger rolling restart. 6) Verify with curl -v. 7) Update PagerDuty alert to re-enable. Never silence expiry alerts permanently.",
+    "category": "runbook",
+    "service": "platform"
+  },
+  {
+    "id": "policy-001",
+    "title": "On-Call Escalation Policy",
+    "content": "CRITICAL severity: Page on-call immediately, escalate to engineering manager if not acknowledged in 5 minutes. HIGH: Page on-call, 15-minute acknowledgement window. MEDIUM: Slack alert to team channel, response within 2 hours. All CRITICAL incidents require post-mortem within 48 hours.",
+    "category": "policy",
+    "service": "all"
+  },
+  {
+    "id": "runbook-005",
+    "title": "Elasticsearch Recovery Runbook",
+    "content": "For shard allocation failures: 1) Check disk usage \u2014 watermark triggers at 85%. 2) DELETE old indices using ILM. 3) Run cluster reroute API to force allocation. 4) Monitor with GET _cluster/health. Enable index lifecycle management to auto-rotate logs. Always set index.blocks.read_only_allow_delete=false after disk issue resolved.",
+    "category": "runbook",
+    "service": "elasticsearch"
+  }
+]
