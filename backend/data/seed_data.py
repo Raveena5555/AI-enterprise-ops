@@ -137,7 +137,7 @@ SAMPLE_TICKETS = [
         "assignee": "Meera Iyer",
         "service": "data-pipeline",
         "environment": "production",
-        "root_cause": "Snowflake warehouse auto-suspend kicked in during low-traffic window. DAG timeout set too low (10 min) vs warehouse resume time (12 min).",
+        "root_cause": "Snowflake warehouse suspend kicked in during low-traffic window. DAG timeout set too low (10 min) vs warehouse resume time (12 min).",
         "resolution": "Increased DAG timeout to 20 minutes. Added warehouse ping task at start of DAG. Re-ran manually.",
         "tags": ["airflow", "snowflake", "data-pipeline", "analytics"],
         "created_at": datetime.utcnow() - timedelta(days=1),
